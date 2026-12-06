@@ -1,0 +1,122 @@
+[
+  {
+    "id": "sql-null",
+    "track": "CS fundamentals",
+    "topic": "SQL",
+    "title": "Count rows with missing scores",
+    "prompt": "The score column contains 80, NULL, 95 and NULL. What does SELECT COUNT(score) return?",
+    "options": [
+      "0",
+      "2",
+      "3",
+      "4"
+    ],
+    "answer": 1,
+    "explanation": "COUNT(column) counts non-NULL values. COUNT(*) would count all four rows."
+  },
+  {
+    "id": "sql-join",
+    "track": "CS fundamentals",
+    "topic": "SQL",
+    "title": "Keep unmatched applicants",
+    "prompt": "You need every applicant and any matching interview date. Some applicants have no interview. Which join should you use with applicants on the left?",
+    "options": [
+      "INNER JOIN",
+      "CROSS JOIN",
+      "LEFT JOIN",
+      "RIGHT JOIN"
+    ],
+    "answer": 2,
+    "explanation": "A left join retains each left-side row. Unmatched interview columns are returned as NULL."
+  },
+  {
+    "id": "vm",
+    "track": "CS fundamentals",
+    "topic": "Operating systems",
+    "title": "Recognize a page fault",
+    "prompt": "A process reads a valid virtual address whose page is currently on disk. What typically happens first?",
+    "options": [
+      "The CPU swaps the whole process",
+      "A page fault transfers control to the OS",
+      "The process always terminates",
+      "The disk executes the load"
+    ],
+    "answer": 1,
+    "explanation": "The hardware raises a page fault. The OS can load the missing page, update the mapping and restart the instruction."
+  },
+  {
+    "id": "deadlock",
+    "track": "CS fundamentals",
+    "topic": "Operating systems",
+    "title": "Break a deadlock condition",
+    "prompt": "Every worker must acquire shared locks in the same strict global order. Which deadlock condition does this prevent?",
+    "options": [
+      "Mutual exclusion",
+      "Hold and wait",
+      "No preemption",
+      "Circular wait"
+    ],
+    "answer": 3,
+    "explanation": "A cycle would require the lock order to increase around the cycle and return to its starting point. A strict order rules this out."
+  },
+  {
+    "id": "tcp-stream",
+    "track": "CS fundamentals",
+    "topic": "Networks",
+    "title": "Read a TCP stream",
+    "prompt": "A client sends two messages using two successful TCP writes. What can a receiver assume about reads?",
+    "options": [
+      "There will be exactly two reads",
+      "Every read ends on a write boundary",
+      "Bytes arrive in order, but read boundaries may differ",
+      "Each write uses exactly one packet"
+    ],
+    "answer": 2,
+    "explanation": "TCP provides an ordered byte stream. Applications must define framing, such as a length prefix, to recover message boundaries."
+  },
+  {
+    "id": "oop-dispatch",
+    "track": "CS fundamentals",
+    "topic": "OOP",
+    "title": "Trace a virtual method call",
+    "prompt": "A Java Animal reference points to a Dog object. Dog overrides the instance method speak(). Which implementation runs for animal.speak()?",
+    "options": [
+      "Animal.speak",
+      "Dog.speak",
+      "Both automatically",
+      "It depends on the variable name"
+    ],
+    "answer": 1,
+    "explanation": "Dynamic dispatch selects the override using the runtime class of the object."
+  },
+  {
+    "id": "db-atomicity",
+    "track": "CS fundamentals",
+    "topic": "DBMS",
+    "title": "Recover a partial transfer",
+    "prompt": "A transaction debits one account and credits another. A failure after the debit must leave neither change committed. Which ACID property expresses this?",
+    "options": [
+      "Isolation",
+      "Durability",
+      "Atomicity",
+      "Consistency"
+    ],
+    "answer": 2,
+    "explanation": "Atomicity makes the transaction an indivisible unit. Its changes commit together or are rolled back together."
+  },
+  {
+    "id": "git-merge",
+    "track": "CS fundamentals",
+    "topic": "Git",
+    "title": "Preserve shared history",
+    "prompt": "An incorrect commit is already on a shared branch. Which command creates a new commit that undoes its changes?",
+    "options": [
+      "git reset --hard",
+      "git clean",
+      "git revert",
+      "git fetch"
+    ],
+    "answer": 2,
+    "explanation": "git revert records the inverse change in a new commit so collaborators can keep their existing history."
+  }
+]

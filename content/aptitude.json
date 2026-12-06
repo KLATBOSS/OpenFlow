@@ -1,0 +1,182 @@
+[
+  {
+    "id": "restored-price",
+    "track": "Aptitude",
+    "topic": "Percentages",
+    "title": "Recover the original price",
+    "prompt": "After a 20% discount an item costs ₹960. What was its listed price?",
+    "options": [
+      "₹1,152",
+      "₹1,200",
+      "₹1,248",
+      "₹1,280"
+    ],
+    "answer": 1,
+    "explanation": "₹960 represents 80% of the listed price. Divide 960 by 0.8 to get ₹1,200."
+  },
+  {
+    "id": "joint-work",
+    "track": "Aptitude",
+    "topic": "Time & work",
+    "title": "Combine two work rates",
+    "prompt": "One person finishes a job in 12 hours. Another takes 18 hours. At constant independent rates, how long do they take together?",
+    "options": [
+      "6 hours",
+      "7 hours 12 minutes",
+      "7 hours 20 minutes",
+      "15 hours"
+    ],
+    "answer": 1,
+    "explanation": "Their rates sum to 1/12 + 1/18 = 5/36 job per hour. One job takes 36/5 hours, or 7 hours 12 minutes."
+  },
+  {
+    "id": "return-trip",
+    "track": "Aptitude",
+    "topic": "Speed & distance",
+    "title": "Average a return journey",
+    "prompt": "A bus travels 60 km at 30 km/h and returns the same distance at 60 km/h. What is its average speed?",
+    "options": [
+      "36 km/h",
+      "40 km/h",
+      "45 km/h",
+      "50 km/h"
+    ],
+    "answer": 1,
+    "explanation": "Use total distance divided by total time. The trip covers 120 km in 2 + 1 hours, so the average is 40 km/h."
+  },
+  {
+    "id": "team-ratio",
+    "track": "Aptitude",
+    "topic": "Ratios",
+    "title": "Update a team ratio",
+    "prompt": "A team has developers and testers in a 5:3 ratio. Four testers join and the ratio becomes 1:1. How many people were originally on the team?",
+    "options": [
+      "12",
+      "16",
+      "20",
+      "24"
+    ],
+    "answer": 1,
+    "explanation": "Let the counts be 5x and 3x. From 5x = 3x + 4, x = 2. The original total was 8x = 16."
+  },
+  {
+    "id": "ticket-draw",
+    "track": "Aptitude",
+    "topic": "Probability",
+    "title": "Draw without replacement",
+    "prompt": "A box holds three blue and two red tickets. Two are drawn uniformly without replacement. What is the probability that both are blue?",
+    "options": [
+      "9/25",
+      "1/5",
+      "3/10",
+      "3/5"
+    ],
+    "answer": 2,
+    "explanation": "The first blue has probability 3/5. Then two of the four remaining tickets are blue. Multiply 3/5 by 2/4."
+  },
+  {
+    "id": "pass-rate",
+    "track": "Aptitude",
+    "topic": "Data interpretation",
+    "title": "Compare conversion rates",
+    "prompt": "Group A had 48 passes from 80 candidates. Group B had 54 from 90. Which group had the higher pass rate?",
+    "options": [
+      "A",
+      "B",
+      "Equal rates",
+      "Insufficient data"
+    ],
+    "answer": 2,
+    "explanation": "48/80 and 54/90 both simplify to 3/5. Different pass counts can still give the same rate."
+  },
+  {
+    "id": "seat-order",
+    "track": "Aptitude",
+    "topic": "Logical reasoning",
+    "title": "Resolve an ordering",
+    "prompt": "Four people stand in a queue. Dia is ahead of Ali. Ali is ahead of Bea. Chen is behind Bea. Who must be second?",
+    "options": [
+      "Dia",
+      "Chen",
+      "Bea",
+      "Ali"
+    ],
+    "answer": 3,
+    "explanation": "The constraints give one complete order, from front to back: Dia, Ali, Bea, Chen."
+  },
+  {
+    "id": "inference",
+    "track": "Aptitude",
+    "topic": "Verbal reasoning",
+    "title": "Identify a supported conclusion",
+    "prompt": "A notice says every shortlisted candidate receives an email. Ria received an email. What follows from these facts alone?",
+    "options": [
+      "Ria was shortlisted",
+      "Ria was rejected",
+      "Ria’s shortlist status is undetermined",
+      "Every email recipient was shortlisted"
+    ],
+    "answer": 2,
+    "explanation": "The notice specifies what happens to shortlisted candidates. It does not specify that only shortlisted candidates receive emails."
+  },
+  {
+    "id": "order-count",
+    "track": "Aptitude",
+    "topic": "Permutations",
+    "title": "Count interview sequences",
+    "prompt": "Five candidates are available for three distinct interview slots. Each person may appear once. How many schedules are possible?",
+    "options": [
+      "10",
+      "15",
+      "60",
+      "125"
+    ],
+    "answer": 2,
+    "explanation": "The first slot has five choices, the second four, and the third three. Multiply 5 × 4 × 3 = 60."
+  },
+  {
+    "id": "average-score",
+    "track": "Aptitude",
+    "topic": "Averages",
+    "title": "Find the missing score",
+    "prompt": "Four scores have a mean of 72. Three of them are 65, 70 and 79. What is the fourth?",
+    "options": [
+      "72",
+      "74",
+      "76",
+      "78"
+    ],
+    "answer": 1,
+    "explanation": "The four scores sum to 288. The three known scores sum to 214, leaving 74."
+  },
+  {
+    "id": "loan-interest",
+    "track": "Aptitude",
+    "topic": "Simple interest",
+    "title": "Calculate an annual rate",
+    "prompt": "A principal of ₹5,000 earns ₹750 simple interest in three years. What is the annual rate?",
+    "options": [
+      "3%",
+      "5%",
+      "7.5%",
+      "15%"
+    ],
+    "answer": 1,
+    "explanation": "Annual interest is 750/3 = ₹250. Divide 250 by 5,000 to get 0.05, or 5%."
+  },
+  {
+    "id": "number-remainders",
+    "track": "Aptitude",
+    "topic": "Number systems",
+    "title": "Find the remainder",
+    "prompt": "A positive integer leaves remainder 3 on division by 7. What remainder does twice that integer plus 4 leave on division by 7?",
+    "options": [
+      "1",
+      "2",
+      "3",
+      "6"
+    ],
+    "answer": 2,
+    "explanation": "Write the integer as 7k + 3. Twice the integer plus 4 is 14k + 10, which leaves remainder 3."
+  }
+]
