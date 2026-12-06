@@ -1,185 +1,43 @@
 # OpenFlow
 
-> **Build. Learn. Measure. Improve.**
+OpenFlow is an MIT-licensed placement practice platform built with Next.js, React and TypeScript. Students can practice by topic, review mistakes, and take a timed mock. No account or API key is required.
 
-OpenFlow is an open-source developer learning platform designed to make computer science learning more interactive, practical, and measurable.
+| Track | First release |
+| --- | --- |
+| DSA | 10 coding exercises covering hash maps, two pointers, sliding windows, binary search, stacks, intervals, graphs, dynamic programming, trees and heaps. Each has examples, a hint, a Python reference solution and complexity analysis. |
+| Aptitude | 12 quantitative, logical and verbal questions with worked answers. |
+| CS fundamentals | 8 questions on SQL, DBMS, operating systems, networks, OOP and Git. |
 
-It brings together interactive DSA visualizations, coding practice, personalized learning, spaced repetition, AI-assisted learning, and developer analytics in one modular platform.
+Open `/dashboard` to filter the library by track, topic, title or missed questions. DSA completion is self-reported. Quiz answers are graded in the browser. Practice progress is stored on the current browser and device.
 
-## Why OpenFlow?
+Open `/mock` for three aptitude questions and three CS questions in eight minutes. The timer uses an absolute deadline and survives refresh in the same tab. Mock scores are separate from practice progress.
 
-Learning programming often means switching between multiple platforms for theory, visualizations, coding practice, revision, and progress tracking.
+## Run locally
 
-OpenFlow aims to bring these experiences together while keeping the platform open-source and community-driven.
+Use Node.js 22 and npm. Python 3 is used for content tests.
 
-## Features
+```sh
+npm ci
+npm run dev
+```
 
-### Interactive DSA Visualizer
-Understand algorithms through step-by-step visualizations.
+Visit `http://localhost:3000`. To verify a change, run:
 
-- Sorting algorithms
-- Searching algorithms
-- Trees
-- Graphs
-- Dynamic programming
-- Recursion and backtracking
-- Time and space complexity
+```sh
+python -m unittest discover -s tests
+npm run typecheck
+npm run build
+```
 
-### Coding Practice
+## Contribute during SWoC
 
-Practice programming problems with:
+Start with the [contribution guide](CONTRIBUTING.md) or browse [open issues](https://github.com/ali0786mehdi/OpenFlow/issues). Question banks are under [content](content/). The tests execute the reference solutions against the published examples.
 
-- Multiple difficulty levels
-- Topic-based problems
-- Test cases
-- Code execution
-- Submission history
-- Progress tracking
+## Next milestones
 
-### Personalized Learning
+1. Expand DSA coverage with linked lists, recursion, backtracking and greedy algorithms.
+2. Add table-based data interpretation and longer verbal reasoning sets.
+3. Add SQL query-writing exercises with fixtures and expected rows.
+4. Add coding assessments with language-specific test cases and a review of failed cases.
 
-Build a structured learning journey with:
-
-- Learning paths
-- Topic mastery
-- Progress tracking
-- Streaks
-- Quizzes
-- Spaced repetition
-
-### AI Learning Assistant
-
-Learn with an AI-powered assistant that can provide:
-
-- Concept explanations
-- Progressive hints
-- Code explanations
-- Error analysis
-- Practice questions
-- Personalized recommendations
-
-### Developer Analytics
-
-Understand your development and learning activity through:
-
-- GitHub integration
-- Contribution analytics
-- Learning statistics
-- Skill tracking
-- Achievements
-
-## Project Vision
-
-OpenFlow is being built as a modular open-source ecosystem.
-
-Contributors can independently work on algorithms, visualizations, frontend components, backend services, analytics, AI capabilities, integrations, testing, documentation, and developer tooling.
-
-## Roadmap
-
-### Phase 1 — Foundation
-
-- [ ] Project architecture
-- [ ] Design system
-- [ ] Landing page
-- [ ] Authentication
-- [ ] User profiles
-- [ ] Database layer
-- [ ] CI/CD
-
-### Phase 2 — DSA Engine
-
-- [ ] Algorithm registry
-- [ ] Algorithm execution engine
-- [ ] Visualization engine
-- [ ] Sorting algorithms
-- [ ] Searching algorithms
-- [ ] Trees
-- [ ] Graphs
-- [ ] Dynamic programming
-- [ ] Backtracking
-
-### Phase 3 — Coding Platform
-
-- [ ] Problem library
-- [ ] Code editor
-- [ ] Test-case system
-- [ ] Code execution
-- [ ] Submission system
-- [ ] Submission history
-
-### Phase 4 — Learning Engine
-
-- [ ] Progress tracking
-- [ ] Learning streaks
-- [ ] Topic mastery
-- [ ] Quizzes
-- [ ] Spaced repetition
-- [ ] Personalized learning paths
-
-### Phase 5 — AI
-
-- [ ] AI tutor
-- [ ] Progressive hints
-- [ ] Code explanation
-- [ ] Error analysis
-- [ ] Question generation
-- [ ] Personalized recommendations
-
-### Phase 6 — Developer Analytics
-
-- [ ] GitHub integration
-- [ ] Contribution analytics
-- [ ] Developer profiles
-- [ ] Achievements
-- [ ] Leaderboards
-
-### Phase 7 — Open Ecosystem
-
-- [ ] Plugin architecture
-- [ ] Community challenges
-- [ ] Third-party integrations
-- [ ] Developer extensions
-
-## Tech Stack
-
-- Next.js
-- TypeScript
-- React
-- Tailwind CSS
-- Node.js
-- Express.js
-- PostgreSQL
-- Prisma
-- Redis
-- Docker
-- GitHub Actions
-
-## Contributing
-
-OpenFlow is built for the open-source community.
-
-Contributions are welcome in:
-
-- Frontend development
-- Backend development
-- DSA and algorithms
-- Visualization
-- AI
-- Analytics
-- DevOps
-- Testing
-- Documentation
-- Accessibility
-- Performance
-
-Please read `CONTRIBUTING.md` before submitting a pull request.
-
-## Project Status
-
-OpenFlow is currently under active development.
-
-The initial focus is establishing the core architecture and DSA visualization engine before expanding into coding practice, personalized learning, AI assistance, and developer analytics.
-
-## License
-
-OpenFlow is released under the MIT License.
+Each milestone needs runnable examples, reviewed answers and tests before it is listed as available. See the [MIT license](LICENSE), [code of conduct](CODE_OF_CONDUCT.md) and [security policy](SECURITY.md).

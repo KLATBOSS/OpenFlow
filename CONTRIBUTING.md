@@ -1,192 +1,40 @@
 # Contributing to OpenFlow
 
-Thank you for contributing to OpenFlow.
+Choose an [open issue](https://github.com/ali0786mehdi/OpenFlow/issues). Comment with your approach and check the assignee before starting overlapping work. For a new exercise, open a practice-content issue with its track, topic and learning objective.
 
-OpenFlow is an open-source developer learning platform, and contributions are welcome across frontend development, backend development, algorithms, visualization, AI, analytics, testing, DevOps, accessibility, performance, and documentation.
+## Set up your fork
 
-## Before You Start
+Fork OpenFlow on GitHub. Replace YOUR-USERNAME with your GitHub login.
 
-Before working on an issue:
-
-1. Read the issue completely.
-2. Check whether someone is already working on it.
-3. Comment on the issue expressing your interest.
-4. Wait for the issue to be assigned to you.
-5. Discuss major architectural changes before implementation.
-
-## Getting Started
-
-### 1. Fork the Repository
-
-Fork the OpenFlow repository to your GitHub account.
-
-### 2. Clone Your Fork
-
-```bash
-git clone https://github.com/ali0786mehdi/OpenFlow.git
+```sh
+git clone https://github.com/YOUR-USERNAME/OpenFlow.git
 cd OpenFlow
+git remote add upstream https://github.com/ali0786mehdi/OpenFlow.git
+git switch -c feature/your-topic
+npm ci
+npm run dev
 ```
 
-### 3. Create a Branch
+Use Node.js 22 and Python 3. Visit `http://localhost:3000/dashboard`.
 
-Create a separate branch for your contribution.
+## Add an exercise
 
-```bash
-git checkout -b feature/your-feature-name
+Add one entry to the relevant bank. Follow a neighboring entry as a complete example. Use an original prompt, an unambiguous answer and a stable lowercase hyphenated ID. Other contributors and saved progress refer to that ID.
+
+| Bank | Required content |
+| --- | --- |
+| `content/dsa.json` | Track, topic, difficulty (`level`), title, constraints in the prompt, hint, explanation, complexity and Python `solve` implementation. Add example pairs of `[argument_list, expected_return]`, including a boundary case. |
+| `content/aptitude.json` | Aptitude track, topic, title, prompt, four distinct options, zero-based correct answer index, and a worked explanation. Show units and intermediate calculations when relevant. |
+| `content/cs.json` | CS fundamentals track, topic, title, prompt, four distinct options, zero-based correct answer index and a technical explanation. State any language or database assumptions. |
+
+Use content you have permission to publish under the repository license. Keep distractors plausible and check the answer independently. The quiz grader and mock use the same bank.
+
+## Verify and submit
+
+```sh
+python -m unittest discover -s tests
+npm run typecheck
+npm run build
 ```
 
-Use descriptive branch names:
-
-```text
-feature/feature-name
-fix/bug-name
-docs/documentation-name
-refactor/component-name
-test/test-name
-```
-
-### 4. Make Your Changes
-
-Keep your changes focused on the assigned issue.
-
-Avoid unrelated modifications.
-
-### 5. Test Your Changes
-
-Before opening a pull request, make sure:
-
-- The project builds successfully.
-- Existing tests pass.
-- Your changes do not introduce unnecessary warnings or errors.
-- New functionality has appropriate tests where applicable.
-
-### 6. Commit Your Changes
-
-Use clear commit messages.
-
-Examples:
-
-```text
-feat: add binary search visualization
-fix: correct algorithm step calculation
-docs: improve contribution guide
-test: add sorting algorithm tests
-refactor: simplify visualization engine
-```
-
-### 7. Open a Pull Request
-
-Push your branch:
-
-```bash
-git push origin feature/your-feature-name
-```
-
-Then open a Pull Request against the `main` branch.
-
-## Pull Request Guidelines
-
-A good pull request should:
-
-- Explain what was changed.
-- Reference the relevant issue.
-- Include appropriate tests.
-- Keep the scope focused.
-- Follow the existing project structure.
-- Update documentation when necessary.
-
-Use the PR template when submitting your contribution.
-
-## Issue Guidelines
-
-Before opening an issue:
-
-- Search existing issues.
-- Make sure the issue has not already been reported.
-- Provide enough information for another contributor to understand the problem.
-
-For feature requests, clearly explain the problem and proposed solution.
-
-## Areas Where You Can Contribute
-
-### Frontend
-
-- UI components
-- Pages
-- Responsive design
-- Accessibility
-- Animations
-- Performance
-
-### Algorithms
-
-- New algorithms
-- Algorithm implementations
-- Complexity analysis
-- Test cases
-
-### Visualization
-
-- Interactive visualizations
-- Animation systems
-- Execution controls
-- Data structure visualization
-
-### Backend
-
-- APIs
-- Authentication
-- Database
-- Caching
-- Business logic
-
-### AI
-
-- AI tutor
-- Hints
-- Code explanations
-- Learning recommendations
-- Question generation
-
-### Analytics
-
-- Learning analytics
-- Developer analytics
-- Progress tracking
-- Dashboards
-
-### DevOps
-
-- CI/CD
-- Docker
-- Testing infrastructure
-- Deployment
-
-### Documentation
-
-- Tutorials
-- API documentation
-- Architecture documentation
-- Developer guides
-
-## Code Quality
-
-Contributions should prioritize:
-
-- Readability
-- Maintainability
-- Type safety
-- Reusability
-- Performance
-- Accessibility
-- Testability
-
-Avoid unnecessary complexity.
-
-## Questions
-
-If you are unsure about an implementation, open a discussion or comment on the relevant issue before beginning major work.
-
-## License
-
-By contributing to OpenFlow, you agree that your contributions will be licensed under the MIT License.
+Open the exercise, try the incorrect and correct answers where applicable, and reload the page to check progress. For interface changes, also check keyboard navigation and a narrow screen. Push your branch to your fork and open a pull request against `ali0786mehdi/OpenFlow:main`. Link the issue, explain the change and list the checks you ran.

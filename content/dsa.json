@@ -1,0 +1,495 @@
+[
+  {
+    "id": "pair-budget",
+    "track": "DSA",
+    "topic": "Hash maps",
+    "title": "Find a pair within the exact budget",
+    "level": "Easy",
+    "prompt": "Given integer prices and a budget, return indices of two distinct prices whose sum equals the budget. Return an empty list if none exist. At most one pair is valid.",
+    "hint": "Which prior price would complete the current one?",
+    "explanation": "Look up the complement before storing the current index. This prevents one entry from pairing with itself and handles equal prices at different indices.",
+    "complexity": "O(n) expected time · O(n) space",
+    "code": "def solve(prices, budget):\n    seen = {}\n    for i, price in enumerate(prices):\n        if budget - price in seen:\n            return [seen[budget - price], i]\n        seen[price] = i\n    return []",
+    "examples": [
+      [
+        [
+          [
+            4,
+            7,
+            2
+          ],
+          9
+        ],
+        [
+          1,
+          2
+        ]
+      ],
+      [
+        [
+          [
+            3,
+            3
+          ],
+          6
+        ],
+        [
+          0,
+          1
+        ]
+      ],
+      [
+        [
+          [
+            4
+          ],
+          8
+        ],
+        []
+      ]
+    ]
+  },
+  {
+    "id": "sorted-squares",
+    "track": "DSA",
+    "topic": "Two pointers",
+    "title": "Order squared readings",
+    "level": "Easy",
+    "prompt": "Given sorted integers, return their squares in nondecreasing order.",
+    "hint": "The largest absolute value is at one of the two ends.",
+    "explanation": "Fill the output from right to left. After consuming the larger end, the remaining interval is still sorted.",
+    "complexity": "O(n) time · O(n) output space",
+    "code": "def solve(values):\n    left, right = 0, len(values) - 1\n    out = [0] * len(values)\n    for i in range(right, -1, -1):\n        if abs(values[left]) > abs(values[right]):\n            out[i] = values[left] ** 2\n            left += 1\n        else:\n            out[i] = values[right] ** 2\n            right -= 1\n    return out",
+    "examples": [
+      [
+        [
+          [
+            -5,
+            -2,
+            1,
+            4
+          ]
+        ],
+        [
+          1,
+          4,
+          16,
+          25
+        ]
+      ],
+      [
+        [
+          []
+        ],
+        []
+      ],
+      [
+        [
+          [
+            -2,
+            -2
+          ]
+        ],
+        [
+          4,
+          4
+        ]
+      ]
+    ]
+  },
+  {
+    "id": "peak-window",
+    "track": "DSA",
+    "topic": "Sliding window",
+    "title": "Find the busiest interval",
+    "level": "Easy",
+    "prompt": "Given hourly counts and a window length k, return the maximum total across k consecutive hours. Assume 1 ≤ k ≤ the number of hours.",
+    "hint": "Move the window by adding one value and removing one.",
+    "explanation": "The overlapping hours contribute equally to consecutive windows. Updating their difference avoids summing each window again.",
+    "complexity": "O(n) time · O(1) auxiliary space",
+    "code": "def solve(counts, k):\n    total = sum(counts[i] for i in range(k))\n    best = total\n    for i in range(k, len(counts)):\n        total += counts[i] - counts[i - k]\n        best = max(best, total)\n    return best",
+    "examples": [
+      [
+        [
+          [
+            2,
+            5,
+            1,
+            8
+          ],
+          2
+        ],
+        9
+      ],
+      [
+        [
+          [
+            3
+          ],
+          1
+        ],
+        3
+      ],
+      [
+        [
+          [
+            0,
+            0
+          ],
+          2
+        ],
+        0
+      ]
+    ]
+  },
+  {
+    "id": "first-slot",
+    "track": "DSA",
+    "topic": "Binary search",
+    "title": "Find the earliest eligible slot",
+    "level": "Easy",
+    "prompt": "In sorted start times, return the first index whose value is at least the arrival time. Return the list length if no slot qualifies.",
+    "hint": "Maintain a half-open interval of possible indices.",
+    "explanation": "If the middle value is too small, every value to its left is too small. Otherwise keep the middle index as a candidate by moving the upper boundary.",
+    "complexity": "O(log n) time · O(1) space",
+    "code": "def solve(slots, arrival):\n    lo, hi = 0, len(slots)\n    while lo < hi:\n        mid = (lo + hi) // 2\n        if slots[mid] < arrival:\n            lo = mid + 1\n        else:\n            hi = mid\n    return lo",
+    "examples": [
+      [
+        [
+          [
+            2,
+            4,
+            4,
+            9
+          ],
+          4
+        ],
+        1
+      ],
+      [
+        [
+          [],
+          1
+        ],
+        0
+      ],
+      [
+        [
+          [
+            2,
+            3
+          ],
+          9
+        ],
+        2
+      ]
+    ]
+  },
+  {
+    "id": "review-brackets",
+    "track": "DSA",
+    "topic": "Stacks",
+    "title": "Validate nested brackets",
+    "level": "Easy",
+    "prompt": "Return whether a string of parentheses, square brackets and braces is correctly nested. The empty string is valid.",
+    "hint": "A closing bracket must match the most recent unclosed opener.",
+    "explanation": "Push opening brackets. For each closer, pop and compare. A nonempty stack at the end means an opener was never closed.",
+    "complexity": "O(n) time · O(n) space",
+    "code": "def solve(text):\n    matches = {')': '(', ']': '[', '}': '{'}\n    stack = []\n    for char in text:\n        if char in matches:\n            if not stack or stack.pop() != matches[char]:\n                return False\n        else:\n            stack.append(char)\n    return not stack",
+    "examples": [
+      [
+        [
+          "([]){}"
+        ],
+        true
+      ],
+      [
+        [
+          "([)]"
+        ],
+        false
+      ],
+      [
+        [
+          ""
+        ],
+        true
+      ],
+      [
+        [
+          "("
+        ],
+        false
+      ]
+    ]
+  },
+  {
+    "id": "merge-hours",
+    "track": "DSA",
+    "topic": "Sorting & intervals",
+    "title": "Merge overlapping bookings",
+    "level": "Medium",
+    "prompt": "Merge closed intervals that overlap or share an endpoint. Return intervals sorted by start time. Endpoints are integers with start ≤ end.",
+    "hint": "After sorting by start time, only the last merged interval can overlap the next one.",
+    "explanation": "Extend the last end to the larger end. Start a new interval when the next start exceeds the last end.",
+    "complexity": "O(n log n) time · O(n) space",
+    "code": "def solve(intervals):\n    merged = []\n    for start, end in sorted(intervals):\n        if merged and start <= merged[-1][1]:\n            merged[-1][1] = max(merged[-1][1], end)\n        else:\n            merged.append([start, end])\n    return merged",
+    "examples": [
+      [
+        [
+          [
+            [
+              8,
+              9
+            ],
+            [
+              1,
+              4
+            ],
+            [
+              4,
+              7
+            ]
+          ]
+        ],
+        [
+          [
+            1,
+            7
+          ],
+          [
+            8,
+            9
+          ]
+        ]
+      ],
+      [
+        [
+          []
+        ],
+        []
+      ],
+      [
+        [
+          [
+            [
+              1,
+              10
+            ],
+            [
+              2,
+              3
+            ]
+          ]
+        ],
+        [
+          [
+            1,
+            10
+          ]
+        ]
+      ]
+    ]
+  },
+  {
+    "id": "team-hops",
+    "track": "DSA",
+    "topic": "Graphs & BFS",
+    "title": "Count the fewest handoffs",
+    "level": "Medium",
+    "prompt": "A directed adjacency list gives each teammate’s outgoing contacts. Return the fewest edges from start to target, or −1 when unreachable. Indices are valid.",
+    "hint": "In an unweighted graph, process nodes one distance layer at a time.",
+    "explanation": "Mark nodes as seen when enqueuing them. The first visit to the target has the smallest number of handoffs, even when the graph contains cycles.",
+    "complexity": "O(V + E) time · O(V) space",
+    "code": "from collections import deque\n\ndef solve(graph, start, target):\n    queue = deque([(start, 0)])\n    seen = {start}\n    while queue:\n        node, depth = queue.popleft()\n        if node == target:\n            return depth\n        for other in graph[node]:\n            if other not in seen:\n                seen.add(other)\n                queue.append((other, depth + 1))\n    return -1",
+    "examples": [
+      [
+        [
+          [
+            [
+              1,
+              2
+            ],
+            [
+              0,
+              3
+            ],
+            [
+              3
+            ],
+            []
+          ],
+          0,
+          3
+        ],
+        2
+      ],
+      [
+        [
+          [
+            [],
+            []
+          ],
+          0,
+          1
+        ],
+        -1
+      ],
+      [
+        [
+          [
+            []
+          ],
+          0,
+          0
+        ],
+        0
+      ]
+    ]
+  },
+  {
+    "id": "study-sessions",
+    "track": "DSA",
+    "topic": "Dynamic programming",
+    "title": "Schedule nonadjacent sessions",
+    "level": "Medium",
+    "prompt": "Values represent the benefit of optional study sessions. Adjacent sessions overlap. Return the maximum total benefit. Values are nonnegative.",
+    "hint": "For each session, compare skipping it with taking it plus the best value two steps back.",
+    "explanation": "Only the previous two optimal totals are needed. Starting both at zero also covers the empty schedule.",
+    "complexity": "O(n) time · O(1) space",
+    "code": "def solve(values):\n    older, previous = 0, 0\n    for value in values:\n        older, previous = previous, max(previous, older + value)\n    return previous",
+    "examples": [
+      [
+        [
+          [
+            2,
+            7,
+            9,
+            3,
+            1
+          ]
+        ],
+        12
+      ],
+      [
+        [
+          []
+        ],
+        0
+      ],
+      [
+        [
+          [
+            4,
+            4
+          ]
+        ],
+        4
+      ]
+    ]
+  },
+  {
+    "id": "org-depth",
+    "track": "DSA",
+    "topic": "Trees & DFS",
+    "title": "Measure a reporting tree",
+    "level": "Easy",
+    "prompt": "A tree node is [name, children], where children is a list of nodes. Return the number of levels, counting the root. An empty tree is represented by null.",
+    "hint": "One plus the deepest child gives a node’s depth.",
+    "explanation": "Track the level on an explicit stack. This avoids relying on Python’s recursion limit for a long chain.",
+    "complexity": "O(n) time · O(n) space",
+    "code": "def solve(root):\n    if root is None:\n        return 0\n    stack = [(root, 1)]\n    deepest = 0\n    while stack:\n        node, level = stack.pop()\n        deepest = max(deepest, level)\n        stack.extend((child, level + 1) for child in node[1])\n    return deepest",
+    "examples": [
+      [
+        [
+          [
+            "a",
+            [
+              [
+                "b",
+                []
+              ],
+              [
+                "c",
+                [
+                  [
+                    "d",
+                    []
+                  ]
+                ]
+              ]
+            ]
+          ]
+        ],
+        3
+      ],
+      [
+        [
+          null
+        ],
+        0
+      ],
+      [
+        [
+          [
+            "x",
+            []
+          ]
+        ],
+        1
+      ]
+    ]
+  },
+  {
+    "id": "shortlist",
+    "track": "DSA",
+    "topic": "Heaps",
+    "title": "Keep the top k scores",
+    "level": "Medium",
+    "prompt": "Return the k largest scores in descending order, including duplicates. Assume 0 ≤ k ≤ the number of scores.",
+    "hint": "A small min-heap exposes the weakest member of the shortlist.",
+    "explanation": "Keep at most k scores. Replace the smallest only when the next score is larger, then sort the retained scores for display.",
+    "complexity": "O(n log(k + 1)) time for k ≥ 1 · O(k) space",
+    "code": "import heapq\n\ndef solve(scores, k):\n    if k == 0:\n        return []\n    heap = []\n    for score in scores:\n        if len(heap) < k:\n            heapq.heappush(heap, score)\n        elif score > heap[0]:\n            heapq.heapreplace(heap, score)\n    return sorted(heap, reverse=True)",
+    "examples": [
+      [
+        [
+          [
+            4,
+            8,
+            8,
+            2
+          ],
+          2
+        ],
+        [
+          8,
+          8
+        ]
+      ],
+      [
+        [
+          [
+            2,
+            1
+          ],
+          0
+        ],
+        []
+      ],
+      [
+        [
+          [
+            -3,
+            -1
+          ],
+          2
+        ],
+        [
+          -1,
+          -3
+        ]
+      ]
+    ]
+  }
+]
