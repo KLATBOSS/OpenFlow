@@ -1,27 +1,47 @@
 # OpenFlow
 
-OpenFlow is an MIT-licensed placement practice platform built with Next.js, React and TypeScript. Students can practice by topic, review mistakes, and take a timed mock. No account or API key is required.
+OpenFlow helps students prepare for campus placement tests and technical interviews. Practice data structures and algorithms (DSA), aptitude, and CS fundamentals with **30 exercises** and an **eight-minute mock**. You can get started without an account or API key.
 
-| Track | First release |
-| --- | --- |
-| DSA | 10 coding exercises covering hash maps, two pointers, sliding windows, binary search, stacks, intervals, graphs, dynamic programming, trees and heaps. Each has examples, a hint, a Python reference solution and complexity analysis. |
-| Aptitude | 12 quantitative, logical and verbal questions with worked answers. |
-| CS fundamentals | 8 questions on SQL, DBMS, operating systems, networks, OOP and Git. |
+[Run locally](#run-locally) · [Find a good first issue](https://github.com/ali0786mehdi/OpenFlow/issues?q=is%3Aissue%20is%3Aopen%20label%3A%22good%20first%20issue%22) · [Contribution guide](CONTRIBUTING.md)
 
-Open `/dashboard` to filter the library by track, topic, title or missed questions. DSA completion is self-reported. Quiz answers are graded in the browser. Practice progress is stored on the current browser and device.
+## Practice library
 
-Open `/mock` for three aptitude questions and three CS questions in eight minutes. The timer uses an absolute deadline and survives refresh in the same tab. Mock scores are separate from practice progress.
+| Track | Exercises | What you do |
+| --- | ---: | --- |
+| [DSA](content/dsa.json) | 10 | Implement a solution in your editor, check the examples, then compare your approach and complexity with the Python reference. Topics include binary search, graphs, heaps, and dynamic programming. |
+| [Aptitude](content/aptitude.json) | 12 | Solve quantitative, logical, and verbal questions. Check the worked answers for topics such as work rates, probability, and ordering. |
+| [CS fundamentals](content/cs.json) | 8 | Answer interview questions on SQL, databases, operating systems, networks, OOP, and Git. Each answer includes an explanation. |
+
+In `/dashboard`, search by title or topic and use **Missed questions** to revisit incorrect quiz answers. DSA exercises are marked self-solved. Practice progress stays in the current browser.
+
+For a timed attempt, open `/mock`. Each mock draws three aptitude questions and three CS questions. Refreshing the same tab preserves your answers and deadline. When you finish or time expires, review your score and the explanation for each answer.
 
 ## Run locally
 
-Use Node.js 22 and npm. Python 3 is used for content tests.
+Install Node.js 22 with npm, then run:
 
 ```sh
+git clone https://github.com/ali0786mehdi/OpenFlow.git
+cd OpenFlow
 npm ci
 npm run dev
 ```
 
-Visit `http://localhost:3000`. To verify a change, run:
+Open the [local practice library](http://localhost:3000/dashboard). For a first coding drill, try [Find a pair within the exact budget](http://localhost:3000/practice/pair-budget).
+
+## Contribute during Social Winter of Code
+
+Pick an open issue and comment with your approach. The contribution guide covers forking, adding an exercise, and opening a pull request. [Good first issues](https://github.com/ali0786mehdi/OpenFlow/issues?q=is%3Aissue%20is%3Aopen%20label%3A%22good%20first%20issue%22) · [Contribution guide](CONTRIBUTING.md)
+
+| If you enjoy… | Start here |
+| --- | --- |
+| Writing questions and explanations | Add an original exercise to a [question bank](content/). Include a boundary case for DSA or four distinct options and a worked answer for a quiz. |
+| Frontend development | Improve the [practice library](app/dashboard/library.tsx) or the [timed mock](app/mock/page.tsx). The app uses Next.js, React, and TypeScript. |
+| Testing | Extend the [Python content checks](tests/test_content.py), which validate question entries and run DSA reference solutions against their published examples. |
+
+### Check a contribution
+
+With Python 3 installed, run these commands from the repository root. GitHub Actions runs the same checks on pull requests.
 
 ```sh
 python -m unittest discover -s tests
@@ -29,15 +49,8 @@ npm run typecheck
 npm run build
 ```
 
-## Contribute during SWoC
+## Roadmap
 
-Start with the [contribution guide](CONTRIBUTING.md) or browse [open issues](https://github.com/ali0786mehdi/OpenFlow/issues). Question banks are under [content](content/). The tests execute the reference solutions against the published examples.
+The next curriculum additions are [linked-list drills](https://github.com/ali0786mehdi/OpenFlow/issues/4), [data interpretation](https://github.com/ali0786mehdi/OpenFlow/issues/5), and [SQL query-writing exercises](https://github.com/ali0786mehdi/OpenFlow/issues/6). Later milestones include recursion, backtracking, greedy algorithms, longer verbal reasoning sets, and coding assessments with language-specific test cases.
 
-## Next milestones
-
-1. Expand DSA coverage with linked lists, recursion, backtracking and greedy algorithms.
-2. Add table-based data interpretation and longer verbal reasoning sets.
-3. Add SQL query-writing exercises with fixtures and expected rows.
-4. Add coding assessments with language-specific test cases and a review of failed cases.
-
-Each milestone needs runnable examples, reviewed answers and tests before it is listed as available. See the [MIT license](LICENSE), [code of conduct](CODE_OF_CONDUCT.md) and [security policy](SECURITY.md).
+[MIT license](LICENSE) · [Code of conduct](CODE_OF_CONDUCT.md) · [Security policy](SECURITY.md)
