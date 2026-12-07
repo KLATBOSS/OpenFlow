@@ -17,6 +17,31 @@ npm run dev
 
 Use Node.js 22 and Python 3. Visit `http://localhost:3000/dashboard`.
 
+## Start another contribution
+
+Finish or save any work in progress first. Run `git status --short` and
+continue only if it prints nothing. Keep using the `upstream` remote from
+your fork setup:
+
+```sh
+git switch main &&
+git fetch upstream &&
+git merge --ff-only upstream/main
+```
+
+If this fails, stop and inspect your local `main`; do not reset it or use
+your previous topic branch as the base. If it succeeds, run
+`git log --oneline upstream/main..main`. If the log shows local commits,
+stop and move that work to a separate branch before continuing. Otherwise
+create a fresh topic branch:
+
+```sh
+git switch -c feature/next-topic
+```
+
+You are now on `feature/next-topic`, based on the current upstream
+`main`. Your previous topic branch is unchanged.
+
 ## Add an exercise
 
 Add one entry to the relevant bank. Follow a neighboring entry as a complete example. Use an original prompt, an unambiguous answer and a stable lowercase hyphenated ID. Other contributors and saved progress refer to that ID.
