@@ -63,3 +63,23 @@ npm run build
 ```
 
 Open the exercise, try the incorrect and correct answers where applicable, and reload the page to check progress. For interface changes, also check keyboard navigation and a narrow screen. Push your branch to your fork and open a pull request against `ali0786mehdi/OpenFlow:main`. Link the issue, explain the change and list the checks you ran.
+
+## Winter of Code Social 2026
+
+Register at [Winter of Code Social](https://woc.codesocial.tech) to qualify for points. To claim an issue, check its assignee, comment with your proposed approach, and wait for a maintainer to assign it. If you need help or can no longer work on it, leave an update on the issue so someone else can pick it up. Keep design questions on GitHub or in OpenFlow’s project discussion under `#find-a-project` on the [Code Social Discord](https://discord.gg/MSTNyRSPYW).
+
+### AI-assisted contributions
+
+AI assistance is welcome. Describe what you used it for in your PR, verify the result, and be prepared to explain the change. For exercises, check the answer, examples and complexity yourself.
+
+### Reviews and points
+
+The issue label estimates the scope. Before merging an eligible PR, the project admin or assigned mentor reviews the actual contribution and applies `wocs` plus exactly one lowercase level label.
+
+| PR label | Typical scope | Points |
+| --- | --- | ---: |
+| `level 1` | A focused beginner exercise, documentation change, or small UI fix | 2 |
+| `level 2` | A multi-step implementation or a tested practice feature | 5 |
+| `level 3` | A substantial change spanning features, data, and tests | 11 |
+
+The level is final at merge. Tracking requires a registered contributor, correct PR labels, and an active program webhook. See the [WOCS leaderboard](https://woc.codesocial.tech/leaderboard).
