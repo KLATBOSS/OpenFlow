@@ -1,6 +1,6 @@
 # OpenFlow
 
-OpenFlow helps students prepare for campus placement tests and technical interviews. Practice data structures and algorithms (DSA), aptitude, and CS fundamentals with **30 exercises** and an **eight-minute mock**. You can get started without an account or API key.
+OpenFlow helps students prepare for campus placement tests and technical interviews. Practice data structures and algorithms (DSA), aptitude, and CS fundamentals with **32 exercises** and an **eight-minute mock**. You can get started without an account or API key.
 
 [Run locally](#run-locally) · [Find a good first issue](https://github.com/ali0786mehdi/OpenFlow/issues?q=is%3Aissue%20is%3Aopen%20label%3A%22good%20first%20issue%22) · [Contribution guide](CONTRIBUTING.md)
 
@@ -9,8 +9,8 @@ OpenFlow helps students prepare for campus placement tests and technical intervi
 | Track | Exercises | What you do |
 | --- | ---: | --- |
 | [DSA](content/dsa.json) | 10 | Implement a solution in your editor, check the examples, then compare your approach and complexity with the Python reference. Topics include binary search, graphs, heaps, and dynamic programming. |
-| [Aptitude](content/aptitude.json) | 12 | Solve quantitative, logical, and verbal questions. Check the worked answers for topics such as work rates, probability, and ordering. |
-| [CS fundamentals](content/cs.json) | 8 | Answer interview questions on SQL, databases, operating systems, networks, OOP, and Git. Each answer includes an explanation. |
+| [Aptitude](content/aptitude.json) | 13 | Solve quantitative, logical, and verbal questions. Check the worked answers for topics such as work rates, probability, and ordering. |
+| [CS fundamentals](content/cs.json) | 9 | Answer interview questions on SQL, databases, operating systems, networks, OOP, and Git. Each answer includes an explanation. |
 
 In `/dashboard`, search by title or topic and use **Missed questions** to revisit incorrect quiz answers. DSA exercises are marked self-solved. Practice progress stays in the current browser.
 
