@@ -193,5 +193,50 @@
     ],
     "answer": 0,
     "explanation": "The batches contributed 12 × 70 = 840 and 8 × 85 = 680 marks. Divide their total, 1,520, by 20 to get 76. Averaging 70 and 85 directly would give the smaller batch too much weight."
+  },
+  {
+    "id": "funnel-interview-conversion",
+    "track": "Aptitude",
+    "topic": "Data interpretation",
+    "title": "Calculate interview-to-offer conversion",
+    "prompt": "At North campus, 120 students applied, 48 interviewed, and 12 received offers. What percentage of interviewed students received an offer?",
+    "options": [
+      "10%",
+      "25%",
+      "40%",
+      "75%"
+    ],
+    "answer": 1,
+    "explanation": "Divide offers by interviews: 12 ÷ 48 × 100 = 25%. Using all 120 applicants would give the application-to-offer rate."
+  },
+  {
+    "id": "funnel-campus-gap",
+    "track": "Aptitude",
+    "topic": "Data interpretation",
+    "title": "Compare campus shortlist rates",
+    "prompt": "North shortlisted 48 of 120 applicants for interviews. South shortlisted 48 of 80. By how many percentage points did South’s shortlist rate exceed North’s?",
+    "options": [
+      "0 points",
+      "12 points",
+      "20 points",
+      "50 points"
+    ],
+    "answer": 2,
+    "explanation": "North shortlisted 48 ÷ 120 = 40%. South shortlisted 48 ÷ 80 = 60%. Subtract the rates: 60 − 40 = 20 percentage points."
+  },
+  {
+    "id": "funnel-pooled-rate",
+    "track": "Aptitude",
+    "topic": "Data interpretation",
+    "title": "Calculate the overall offer rate",
+    "prompt": "North recorded 12 offers from 120 applicants. South recorded 16 offers from 80 applicants. Each student applied at one campus only. What percentage of all applicants received an offer?",
+    "options": [
+      "14%",
+      "15%",
+      "20%",
+      "28%"
+    ],
+    "answer": 0,
+    "explanation": "Pool the counts first: (12 + 16) ÷ (120 + 80) × 100 = 14%. Averaging the two campus rates gives 15% and weights the smaller campus too heavily."
   }
 ]
