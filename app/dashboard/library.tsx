@@ -73,6 +73,7 @@ export default function Library({ initialTrack }: { initialTrack?: string }) {
               <div>
                 <small>
                   {q.track} / {q.topic}
+                  {isDrill(q) && ` / ${q.level}`}
                 </small>
                 <strong>{q.title}</strong>
               </div>
