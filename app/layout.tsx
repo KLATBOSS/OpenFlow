@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import "./globals.css";
+import { AccountProvider, AccountLink } from "@/lib/account";
 
 export const metadata: Metadata = {
   title: "OpenFlow · Placement practice",
@@ -12,7 +13,7 @@ export default function RootLayout({
 }: Readonly<{ children: React.ReactNode }>) {
   return (
     <html lang="en">
-      <body>
+      <body><AccountProvider>
         <a className="skip" href="#content">
           Skip navigation
         </a>
@@ -24,6 +25,7 @@ export default function RootLayout({
             <div>
               <Link href="/dashboard">Practice</Link>
               <Link href="/mock">Mock</Link>
+              <AccountLink />
               <a href="https://github.com/ali0786mehdi/OpenFlow/blob/main/CONTRIBUTING.md">
                 Contribute ↗
               </a>
@@ -31,7 +33,7 @@ export default function RootLayout({
           </nav>
         </header>
         <div id="content">{children}</div>
-      </body>
+      </AccountProvider></body>
     </html>
   );
 }

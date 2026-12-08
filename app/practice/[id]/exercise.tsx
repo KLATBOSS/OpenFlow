@@ -6,7 +6,7 @@ import { isDrill, type Question } from "@/lib/catalog";
 import { useProgress } from "@/lib/progress";
 
 export default function Exercise({ q, next }: { q: Question; next?: string }) {
-  const { answers, ready, record, warning } = useProgress();
+  const { answers, ready, record, warning, retryLoad } = useProgress();
   const [choice, setChoice] = useState<number | null>(null);
   const saved = answers[q.id];
   return (
@@ -98,6 +98,7 @@ export default function Exercise({ q, next }: { q: Question; next?: string }) {
               <strong>Answer · {q.options[q.answer]}</strong>
               <p>{q.explanation}</p>
               <button
+                disabled={!ready}
                 className="secondary"
                 onClick={() => {
                   setChoice(null);
@@ -110,7 +111,7 @@ export default function Exercise({ q, next }: { q: Question; next?: string }) {
           )}
         </>
       )}
-      {warning && <p role="status">{warning}</p>}
+      {warning && <p role="status">{warning} {!ready && <button onClick={retryLoad}>Retry</button>}</p>}
       <footer>
         {next ? (
           <Link href={`/practice/${next}`}>Next exercise →</Link>

@@ -349,3 +349,9 @@ th {
     width: calc(100% - 2rem);
   }
 }
+
+.personal { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(15rem,100%),1fr)); gap:1rem; margin:2rem 0; }
+.personal > div { padding:1.2rem; background:var(--surface); border:1px solid var(--line); border-radius:.8rem; }
+.personal h2 { font-size:1.25rem; }
+.signin { display:grid; gap:.75rem; max-width:25rem; margin:1.5rem 0; }
+.top div { flex-wrap:wrap; }

@@ -3,7 +3,7 @@
 import { useEffect, useState } from "react";
 import { quizzes, type Quiz } from "@/lib/catalog";
 
-const key = "openflow.mock.v1";
+import { useAccount } from "@/lib/account";
 const duration = 8 * 60 * 1000;
 type Session = {
   ids: string[];
@@ -21,7 +21,7 @@ function draw(pool: Quiz[]) {
   return copy.slice(0, 3).map((q) => q.id);
 }
 
-function restore(): Session | null {
+function restore(key: string): Session | null {
   const raw = sessionStorage.getItem(key);
   if (!raw) return null;
   const s = JSON.parse(raw);
@@ -54,19 +54,22 @@ function restore(): Session | null {
 }
 
 export default function Mock() {
+  const { user, loading } = useAccount();
+  const key = user ? `openflow.mock.v1.${user.id}` : "openflow.mock.v1";
   const [session, setSession] = useState<Session | null>(null);
   const [now, setNow] = useState(0);
   const [ready, setReady] = useState(false);
   const [warning, setWarning] = useState("");
   useEffect(() => {
+    if (loading) return;
     try {
-      setSession(restore());
+      setSession(restore(key));
     } catch {
       setWarning("Session storage is unavailable or unreadable.");
     }
     setNow(Date.now());
     setReady(true);
-  }, []);
+  }, [key, loading]);
   const active = session !== null && !session.finished && now < session.end;
   useEffect(() => {
     if (!active) return;

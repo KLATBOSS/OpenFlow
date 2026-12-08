@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { useState } from "react";
 import { catalog, tracks, isDrill } from "@/lib/catalog";
+import { auth, useAccount } from "@/lib/account";
 import { useProgress } from "@/lib/progress";
 
 const searchIndex = catalog.map((question) => ({
@@ -21,7 +22,8 @@ export default function Library({ initialTrack }: { initialTrack?: string }) {
   );
   const [search, setSearch] = useState("");
   const [review, setReview] = useState(false);
-  const { answers, ready, warning } = useProgress();
+  const { user } = useAccount();
+  const { answers, ready, warning, retryLoad } = useProgress();
   const status = (q: (typeof catalog)[number]) =>
     answers[q.id] === undefined
       ? "Unattempted"
@@ -39,12 +41,24 @@ export default function Library({ initialTrack }: { initialTrack?: string }) {
   );
   return (
     <main className="wrap">
-      <h1>Practice library</h1>
+      <h1>{user ? "Your practice dashboard" : "Practice library"}</h1>
+      {user && <p>{user.email ?? user.user_metadata.user_name}</p>}
       <p>
         {ready ? Object.keys(answers).length : "…"} of {catalog.length}{" "}
-        exercises attempted · Progress saved in this browser
+        exercises attempted · {user ? "Account progress" : "Progress saved in this browser"}
       </p>
-      {warning && <p role="status">{warning}</p>}
+      {warning && <p role="status">{warning} <button onClick={retryLoad}>Retry</button></p>}
+      {!user && auth && <p><Link href="/account">Sign in to save progress across devices →</Link></p>}
+      {user && ready && <section aria-label="Personal progress" className="personal">
+        {tracks.map(t => {
+          const items = catalog.filter(q => q.track === t);
+          const solved = items.filter(q => ["Correct", "Self-solved"].includes(status(q))).length;
+          const next = items.find(q => status(q) === "Review") ?? items.find(q => status(q) === "Unattempted");
+          return <div key={t}><h2>{t}</h2><p>{solved} of {items.length} solved</p>
+            {next ? <Link href={`/practice/${next.id}`}>{status(next) === "Review" ? "Review" : "Practice"} · {next.title}</Link> : <strong>Track complete</strong>}
+          </div>;
+        })}
+      </section>}
       <div className="filters">
         <label>
           Track

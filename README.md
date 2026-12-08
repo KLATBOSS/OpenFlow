@@ -14,7 +14,7 @@ OpenFlow helps students prepare for campus placement tests and technical intervi
 
 For greedy interview practice, start with [room scheduling](https://open-flow-sable.vercel.app/practice/interview-room-bookings), then try [minimum-cost batch merging](https://open-flow-sable.vercel.app/practice/minimum-batch-merge-cost).
 
-In `/dashboard`, combine search terms across title, topic, track, and DSA difficulty (for example, `medium greedy`) and use **Missed questions** to revisit incorrect quiz answers. DSA exercises are marked self-solved. Practice progress stays in the current browser.
+In `/dashboard`, combine search terms across title, topic, track, and DSA difficulty (for example, `medium greedy`) and use **Missed questions** to revisit incorrect quiz answers. DSA exercises are marked self-solved. Guest progress stays in the current browser. On deployments with accounts enabled, signed-in learners get a private dashboard, synced practice answers, and a next exercise for each track. Guest answers stay separate on shared computers. Timed mock attempts remain local to the current tab and learner.
 
 For a timed attempt, open `/mock`. Each mock draws three aptitude questions and three CS questions. Refreshing the same tab preserves your answers and deadline. When you finish or time expires, review your score and the explanation for each answer.
 
@@ -30,6 +30,14 @@ npm run dev
 ```
 
 Open the [local practice library](http://localhost:3000/dashboard). For a first coding drill, try [Find a pair within the exact budget](http://localhost:3000/practice/pair-budget).
+
+## Enable learner accounts
+
+1. Create or select a Supabase project for OpenFlow. Apply [the practice answers migration](supabase/migrations/202612090001_practice_answers.sql) with the SQL editor or the Supabase CLI. It enables row-level security and restricts each learner to their own rows.
+2. Enable the Email provider and configure an email sender for public sign-ups. Set the Auth Site URL to your OpenFlow origin. Allow the exact callback URL `https://YOUR-OPENFLOW-DOMAIN/account`. For local development, also allow `http://localhost:3000/account`. Email sign-in links must be opened in the browser that requested them.
+3. Copy [.env.example](.env.example) to `.env.local` and set the project URL and **publishable** key. Add the same values to the OpenFlow Vercel project and rebuild. Keep secret and service-role keys out of frontend settings.
+4. For GitHub sign-in, configure a GitHub OAuth application using the callback URL displayed by Supabase, enable the GitHub provider there, then set `NEXT_PUBLIC_GITHUB_SIGN_IN=true` and rebuild.
+5. Visit `/account`, sign in, answer an exercise, and check the dashboard from a second device using the same account. On a test database run [the ownership checks](supabase/tests/owner_access.sql) to exercise guest and two-user permissions.
 
 ## Winter of Code Social 2026
 
