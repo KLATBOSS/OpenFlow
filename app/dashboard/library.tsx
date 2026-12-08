@@ -5,6 +5,16 @@ import { useState } from "react";
 import { catalog, tracks, isDrill } from "@/lib/catalog";
 import { useProgress } from "@/lib/progress";
 
+const searchIndex = catalog.map((question) => ({
+  question,
+  keywords: [
+    question.title,
+    question.topic,
+    question.track,
+    isDrill(question) ? question.level : "",
+  ].join(" ").toLowerCase(),
+}));
+
 export default function Library({ initialTrack }: { initialTrack?: string }) {
   const [track, setTrack] = useState(
     tracks.find((t) => t === initialTrack) ?? "All",
@@ -20,13 +30,12 @@ export default function Library({ initialTrack }: { initialTrack?: string }) {
         : answers[q.id] === q.answer
           ? "Correct"
           : "Review";
-  const visible = catalog.filter(
-    (q) =>
+  const terms = search.toLowerCase().trim().split(/\s+/).filter(Boolean);
+  const visible = searchIndex.filter(
+    ({ question: q, keywords }) =>
       (track === "All" || q.track === track) &&
       (!review || status(q) === "Review") &&
-      (q.title + " " + q.topic)
-        .toLowerCase()
-        .includes(search.trim().toLowerCase()),
+      terms.every((term) => keywords.includes(term)),
   );
   return (
     <main className="wrap">
@@ -49,7 +58,7 @@ export default function Library({ initialTrack }: { initialTrack?: string }) {
           Find an exercise
           <input
             type="search"
-            placeholder="Search title or topic"
+            placeholder="Search title, topic, track or level"
             value={search}
             onChange={(e) => setSearch(e.target.value)}
           />
@@ -67,7 +76,7 @@ export default function Library({ initialTrack }: { initialTrack?: string }) {
         {visible.length} {visible.length === 1 ? "exercise" : "exercises"}
       </p>
       <ul className="list">
-        {visible.map((q) => (
+        {visible.map(({ question: q }) => (
           <li key={q.id}>
             <Link href={`/practice/${q.id}`}>
               <div>

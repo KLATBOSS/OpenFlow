@@ -596,5 +596,116 @@
         true
       ]
     ]
+  },
+  {
+    "id": "interview-room-bookings",
+    "track": "DSA",
+    "topic": "Greedy algorithms",
+    "title": "Fit the most interviews into one room",
+    "level": "Medium",
+    "prompt": "Each interview has a fixed [start, end] in minutes, with start < end. Given the bookings in any order, return the maximum number one room can host. A new interview may start exactly when the previous one ends.",
+    "hint": "Which booking leaves the most time for the rest of the day?",
+    "explanation": "Pick the interview that finishes earliest. Replacing the first interview in any optimal schedule with this one leaves every later interview available. Apply the same argument to the remaining compatible bookings. Sorting by start time can trap you in one long interview.",
+    "complexity": "O(n log n) time · O(n) space for the sorted copy",
+    "code": "def solve(bookings):\n    count = 0\n    last_end = None\n    for start, end in sorted(bookings, key=lambda slot: slot[1]):\n        if last_end is None or start >= last_end:\n            count += 1\n            last_end = end\n    return count",
+    "examples": [
+      [
+        [
+          [
+            [
+              0,
+              8
+            ],
+            [
+              4,
+              6
+            ],
+            [
+              0,
+              2
+            ],
+            [
+              2,
+              4
+            ]
+          ]
+        ],
+        3
+      ],
+      [
+        [
+          [
+            [
+              1,
+              4
+            ],
+            [
+              2,
+              4
+            ],
+            [
+              4,
+              5
+            ]
+          ]
+        ],
+        2
+      ],
+      [
+        [
+          []
+        ],
+        0
+      ]
+    ]
+  },
+  {
+    "id": "minimum-batch-merge-cost",
+    "track": "DSA",
+    "topic": "Greedy algorithms",
+    "title": "Minimize the cost of merging training batches",
+    "level": "Medium",
+    "prompt": "Given positive integer batch sizes, merge any two batches at a time. Each merge costs the sum of their sizes and creates a batch of that size. Return the smallest total cost to leave one batch, or 0 for fewer than two batches.",
+    "hint": "A sample contributes to the cost each time its batch is merged. Which sizes can afford to be merged most often?",
+    "explanation": "View the merges as a binary tree. Each batch contributes its size once per ancestor. Two sibling leaves at maximum depth can hold the two smallest sizes without increasing cost: swapping a smaller size deeper never costs more. Merge that pair and repeat on the smaller problem. A min-heap keeps the newly formed batch eligible for the next pair.",
+    "complexity": "O(n log n) time · O(n) space",
+    "code": "from heapq import heapify, heappop, heappush\n\ndef solve(sizes):\n    batches = list(sizes)\n    heapify(batches)\n    cost = 0\n    while len(batches) > 1:\n        merged = heappop(batches) + heappop(batches)\n        cost += merged\n        heappush(batches, merged)\n    return cost",
+    "examples": [
+      [
+        [
+          [
+            8,
+            1,
+            2,
+            3
+          ]
+        ],
+        23
+      ],
+      [
+        [
+          [
+            4,
+            4,
+            4
+          ]
+        ],
+        20
+      ],
+      [
+        [
+          [
+            9
+          ]
+        ],
+        0
+      ],
+      [
+        [
+          []
+        ],
+        0
+      ]
+    ]
   }
 ]
