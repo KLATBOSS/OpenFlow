@@ -133,5 +133,20 @@
     ],
     "answer": 1,
     "explanation": "After A, B, C, the oldest access is A. The second access to A refreshes it, so the order from least to most recently used becomes B, C, A. Loading D evicts B."
+  },
+  {
+    "id": "thread-shared-memory",
+    "track": "CS fundamentals",
+    "topic": "Operating systems",
+    "title": "What two threads in one process share",
+    "prompt": "A process starts two threads that both keep local variables and both allocate objects during their run. Which resources do the two threads share?",
+    "options": [
+      "The heap and global data, while each thread keeps its own stack and registers",
+      "Only the heap, because globals and the stack are copied for every thread",
+      "Their stacks, while heap allocations stay private to the thread that made them",
+      "Nothing, because each thread is given its own address space"
+    ],
+    "answer": 0,
+    "explanation": "A thread is a unit of execution inside one process, so all threads map the same address space: the code segment, global data and the heap are shared, which is why one thread can read an object another allocated. Each thread still needs its own stack for local variables and return addresses, plus its own register state and program counter, so each can be suspended independently. A private address space belongs to a process, not a thread, and that is why switching threads is cheaper than switching processes."
   }
 ]
