@@ -1,9 +1,11 @@
 """Validate the published practice bank using the Python standard library."""
 import json
+import shutil
 from pathlib import Path
 import re
 import subprocess
 import sys
+import tempfile
 import unittest
 
 CONTENT = Path(__file__).resolve().parents[1] / "content"

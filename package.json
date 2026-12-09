@@ -6,7 +6,8 @@
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
-    "typecheck": "tsc --noEmit"
+    "typecheck": "tsc --noEmit",
+    "test:js": "node --test tests/js-drill-runner.test.mjs"
   },
   "dependencies": {
     "@supabase/supabase-js": "^2.120.0",
