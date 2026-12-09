@@ -133,5 +133,51 @@
     ],
     "answer": 1,
     "explanation": "After A, B, C, the oldest access is A. The second access to A refreshes it, so the order from least to most recently used becomes B, C, A. Loading D evicts B."
+  },
+  {
+    "id": "sql-top-two-orders",
+    "track": "CS fundamentals",
+    "topic": "SQL",
+    "format": "sql",
+    "title": "Two largest non-NULL orders",
+    "prompt": "Write a query returning the customer and total of the two largest order totals, largest first. Rows where total is NULL are not orders of any size and must be skipped. When two totals tie, the order with the lower id comes first. Expected columns: customer, total.",
+    "schema": "CREATE TABLE orders (id INTEGER PRIMARY KEY, customer TEXT NOT NULL, total INTEGER);",
+    "rows": "INSERT INTO orders VALUES (1,'Ana',120),(2,'Ben',250),(3,'Cleo',NULL),(4,'Ana',80),(5,'Dev',250);",
+    "columns": [
+      "customer",
+      "total"
+    ],
+    "expected": [
+      [
+        "Ben",
+        250
+      ],
+      [
+        "Dev",
+        250
+      ]
+    ],
+    "referenceSql": "SELECT customer, total FROM orders WHERE total IS NOT NULL ORDER BY total DESC, id ASC LIMIT 2;",
+    "explanation": "The WHERE total IS NOT NULL line is what separates a missing value from a small one: without it the NULL row can still be filtered out by LIMIT, but the query would be correct only by accident, and an aggregate or a larger limit would change the answer. ORDER BY total DESC gives Ben before Ana; the second key id ASC breaks the 250-tie so the result is deterministic. Row order matters here because the expected rows are compared in order. Note that SQLite sorts NULL last under DESC, so a query without the WHERE clause happens to return the same two rows for this fixture, which is exactly why the filter is stated explicitly."
+  },
+  {
+    "id": "sql-customers-without-orders",
+    "track": "CS fundamentals",
+    "topic": "SQL",
+    "format": "sql",
+    "title": "Customers who never ordered",
+    "prompt": "Write a query returning the name of every customer that has no matching row in orders, in ascending name order. A customer with orders of any size is excluded. Expected column: name.",
+    "schema": "CREATE TABLE customers (id INTEGER PRIMARY KEY, name TEXT NOT NULL);\nCREATE TABLE orders (id INTEGER PRIMARY KEY, customer_id INTEGER NOT NULL, total INTEGER);",
+    "rows": "INSERT INTO customers VALUES (1,'Ana'),(2,'Ben'),(3,'Cleo');\nINSERT INTO orders VALUES (1,1,120),(2,1,80),(3,2,250);",
+    "columns": [
+      "name"
+    ],
+    "expected": [
+      [
+        "Cleo"
+      ]
+    ],
+    "referenceSql": "SELECT c.name FROM customers c LEFT JOIN orders o ON o.customer_id = c.id WHERE o.id IS NULL ORDER BY c.name;",
+    "explanation": "The LEFT JOIN keeps every customer, filling the order side with NULL where no order matched, so filtering on o.id IS NULL leaves exactly the ones that never ordered. Cleo is the unmatched row; Ana and Ben both appear in orders and drop out. NOT EXISTS (SELECT 1 FROM orders o WHERE o.customer_id = c.id) returns the same single row and usually reads more clearly, while NOT IN would be wrong here if any customer_id were NULL, because NULL comparisons yield unknown rather than true."
   }
 ]

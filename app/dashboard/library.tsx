@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { useState } from "react";
-import { catalog, tracks, isDrill } from "@/lib/catalog";
+import { catalog, tracks, isDrill, isSql } from "@/lib/catalog";
 import { auth, useAccount } from "@/lib/account";
 import { useProgress } from "@/lib/progress";
 
@@ -27,7 +27,7 @@ export default function Library({ initialTrack }: { initialTrack?: string }) {
   const status = (q: (typeof catalog)[number]) =>
     answers[q.id] === undefined
       ? "Unattempted"
-      : isDrill(q)
+      : isDrill(q) || isSql(q)
         ? "Self-solved"
         : answers[q.id] === q.answer
           ? "Correct"

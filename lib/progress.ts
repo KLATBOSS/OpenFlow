@@ -2,7 +2,7 @@
 
 import { useEffect, useState } from "react";
 import { auth, useAccount } from "./account";
-import { catalog, isDrill } from "./catalog";
+import { catalog, isDrill, isSql } from "./catalog";
 
 const key = "openflow.practice.v1";
 type Answers = Record<string, number | true>;
@@ -17,15 +17,18 @@ function validAnswers(saved: unknown): Answers {
   if (!saved || typeof saved !== "object") return answers;
   for (const q of catalog) {
     const value = (saved as Record<string, unknown>)[q.id];
-    if (
-      isDrill(q)
-        ? value === true
-        : typeof value === "number" &&
-          Number.isInteger(value) &&
-          value >= 0 &&
-          value < q.options.length
+    // Self-solved exercises store `true`; multiple-choice entries store the
+    // chosen index. A query-writing exercise has no options, so it is graded the
+    // same way as a drill.
+    if (isDrill(q) || isSql(q)) {
+      if (value === true) answers[q.id] = true;
+    } else if (
+      typeof value === "number" &&
+      Number.isInteger(value) &&
+      value >= 0 &&
+      value < q.options.length
     ) {
-      answers[q.id] = value as number | true;
+      answers[q.id] = value;
     }
   }
   return answers;

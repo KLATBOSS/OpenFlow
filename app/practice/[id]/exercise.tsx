@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { useState } from "react";
-import { isDrill, type Question } from "@/lib/catalog";
+import { isDrill, isSql, type Question } from "@/lib/catalog";
 import { useProgress } from "@/lib/progress";
 
 export default function Exercise({ q, next }: { q: Question; next?: string }) {
@@ -61,6 +61,64 @@ export default function Exercise({ q, next }: { q: Question; next?: string }) {
           <p>
             Implement <code>solve</code> in your editor and check the examples
             before marking this exercise solved.
+          </p>
+          <button
+            disabled={!ready}
+            onClick={() => record(q.id, saved ? undefined : true)}
+          >
+            {saved ? "Undo self-solved" : "Mark self-solved"}
+          </button>
+        </>
+      ) : isSql(q) ? (
+        <>
+          <h2>Fixture</h2>
+          <p>
+            Run both statements against an empty SQLite database, then write one
+            query on top of them.
+          </p>
+          <pre>
+            <code>{q.schema}</code>
+          </pre>
+          <pre>
+            <code>{q.rows}</code>
+          </pre>
+          <h2>Expected result</h2>
+          <table>
+            <thead>
+              <tr>
+                {q.columns.map((column) => (
+                  <th key={column}>{column}</th>
+                ))}
+              </tr>
+            </thead>
+            <tbody>
+              {q.expected.map((row, i) => (
+                <tr key={i}>
+                  {q.columns.map((column, j) => (
+                    <td key={column}>
+                      <code>{row[j] === null ? "NULL" : String(row[j])}</code>
+                    </td>
+                  ))}
+                </tr>
+              ))}
+            </tbody>
+          </table>
+          <p>
+            Rows are compared in the order shown, and column order has to match.
+            A NULL in the fixture is a missing value, not a small one.
+          </p>
+          <details>
+            <summary>Reference query and explanation</summary>
+            <pre>
+              <code>{q.referenceSql}</code>
+            </pre>
+            <p>{q.explanation}</p>
+          </details>
+          <p>
+            Write your query against the fixture and compare it with the expected
+            rows before marking this exercise solved. Any form that returns the
+            same rows in the same order counts, so the reference query is one
+            answer rather than the answer.
           </p>
           <button
             disabled={!ready}
