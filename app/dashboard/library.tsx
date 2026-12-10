@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { useState } from "react";
+import { useCallback, useEffect, useState } from "react";
 import { catalog, tracks, isDrill } from "@/lib/catalog";
 import { auth, useAccount } from "@/lib/account";
 import { useProgress } from "@/lib/progress";
@@ -16,12 +16,77 @@ const searchIndex = catalog.map((question) => ({
   ].join(" ").toLowerCase(),
 }));
 
-export default function Library({ initialTrack }: { initialTrack?: string }) {
+type Filters = { track: string; search: string; review: boolean };
+
+/** Read the filter state a shared link carries. Unknown values fall back rather than throw. */
+function readFilters(params: URLSearchParams): Filters {
+  const requested = params.get("track");
+  return {
+    track: tracks.find((t) => t === requested) ?? "All",
+    search: (params.get("q") ?? "").slice(0, 120),
+    review: params.get("missed") === "1",
+  };
+}
+
+/** Build the query string for a filter state, omitting defaults so the plain URL stays clean. */
+function toQuery({ track, search, review }: Filters): string {
+  const params = new URLSearchParams();
+  if (track !== "All") params.set("track", track);
+  const term = search.trim();
+  if (term) params.set("q", term);
+  if (review) params.set("missed", "1");
+  return params.toString();
+}
+
+export default function Library({
+  initialTrack,
+  initialQuery,
+  initialMissed,
+}: {
+  initialTrack?: string;
+  initialQuery?: string;
+  initialMissed?: boolean;
+}) {
   const [track, setTrack] = useState(
     tracks.find((t) => t === initialTrack) ?? "All",
   );
-  const [search, setSearch] = useState("");
-  const [review, setReview] = useState(false);
+  const [search, setSearch] = useState(initialQuery ?? "");
+  const [review, setReview] = useState(initialMissed === true);
+
+  /**
+   * Mirror the filters into the address bar so a learner can copy the URL.
+   * replaceState keeps Back meaningful instead of adding one entry per keystroke;
+   * a track or missed-filter change is a deliberate navigation, so it gets an entry.
+   */
+  const commitFilters = useCallback((next: Filters, push: boolean) => {
+    if (typeof window === "undefined") return;
+    const query = toQuery(next);
+    const url = query ? `${window.location.pathname}?${query}` : window.location.pathname;
+    if (window.location.pathname + window.location.search === url) return;
+    if (push) window.history.pushState(null, "", url);
+    else window.history.replaceState(null, "", url);
+  }, []);
+
+  // Back, forward and a shared link all land here. Only the missed-question flag
+  // travels, so the receiving browser still uses its own saved progress.
+  useEffect(() => {
+    const sync = () => {
+      const next = readFilters(new URLSearchParams(window.location.search));
+      setTrack(next.track);
+      setSearch(next.search);
+      setReview(next.review);
+    };
+    window.addEventListener("popstate", sync);
+    return () => window.removeEventListener("popstate", sync);
+  }, []);
+
+  // A navigation that changes the server-rendered props without remounting this
+  // component still has to move the controls.
+  useEffect(() => {
+    setTrack(tracks.find((t) => t === initialTrack) ?? "All");
+    setSearch(initialQuery ?? "");
+    setReview(initialMissed === true);
+  }, [initialTrack, initialQuery, initialMissed]);
   const { user } = useAccount();
   const { answers, ready, warning, retryLoad } = useProgress();
   const status = (q: (typeof catalog)[number]) =>
@@ -62,7 +127,14 @@ export default function Library({ initialTrack }: { initialTrack?: string }) {
       <div className="filters">
         <label>
           Track
-          <select value={track} onChange={(e) => setTrack(e.target.value)}>
+          <select
+            value={track}
+            onChange={(e) => {
+              const nextTrack = e.target.value;
+              setTrack(nextTrack);
+              commitFilters({ track: nextTrack, search, review }, true);
+            }}
+          >
             {["All", ...tracks].map((t) => (
               <option key={t}>{t}</option>
             ))}
@@ -74,14 +146,23 @@ export default function Library({ initialTrack }: { initialTrack?: string }) {
             type="search"
             placeholder="Search title, topic, track or level"
             value={search}
-            onChange={(e) => setSearch(e.target.value)}
+            onChange={(e) => {
+              const nextSearch = e.target.value;
+              setSearch(nextSearch);
+              // One history entry per keystroke would make Back useless.
+              commitFilters({ track, search: nextSearch, review }, false);
+            }}
           />
         </label>
         <label className="inline">
           <input
             type="checkbox"
             checked={review}
-            onChange={(e) => setReview(e.target.checked)}
+            onChange={(e) => {
+              const nextReview = e.target.checked;
+              setReview(nextReview);
+              commitFilters({ track, search, review: nextReview }, true);
+            }}
           />{" "}
           Missed questions
         </label>

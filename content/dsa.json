@@ -707,5 +707,89 @@
         0
       ]
     ]
+  },
+  {
+    "id": "first-unique-character",
+    "track": "DSA",
+    "topic": "Strings",
+    "title": "Index of the first character that appears once",
+    "level": "Easy",
+    "prompt": "Given a lowercase English string, return the zero-based index of the first character that appears exactly once in the whole string. Return -1 when no character qualifies.",
+    "hint": "Count every character first, then scan left to right for the first count of one.",
+    "explanation": "One pass builds a frequency map in O(1) extra work per character, because the alphabet is fixed at 26 letters. A second pass walks the string from index 0 and stops at the first character whose count is 1, which guarantees the earliest such index. If the scan finishes, no character is unique and the answer is -1.",
+    "complexity": "O(n) time · O(1) space for a fixed 26-letter alphabet",
+    "code": "def solve(text):\n    counts = {}\n    for ch in text:\n        counts[ch] = counts.get(ch, 0) + 1\n    for i, ch in enumerate(text):\n        if counts[ch] == 1:\n            return i\n    return -1",
+    "examples": [
+      [
+        [
+          "swiss"
+        ],
+        1
+      ],
+      [
+        [
+          "aabb"
+        ],
+        -1
+      ],
+      [
+        [
+          ""
+        ],
+        -1
+      ],
+      [
+        [
+          "z"
+        ],
+        0
+      ],
+      [
+        [
+          "aabbc"
+        ],
+        4
+    "id": "recursive-digit-sum",
+    "track": "DSA",
+    "topic": "Recursion",
+    "title": "Sum the digits with recursion",
+    "level": "Easy",
+    "prompt": "Given a nonnegative integer n up to 1,000,000,000, return the sum of its digits. Use recursion so each call peels off exactly one digit.",
+    "hint": "What is left of the number once you drop its last digit?",
+    "explanation": "Each call adds n % 10 and recurses on n // 10, so the inputs shrink from 507 to 50 to 5 to 0 while collecting 7, then 0, then 5 for a total of 12. The base case is any single digit, where that digit is already the answer, and zero returns zero. For d digits the cost is O(d) time and O(d) stack frames.",
+    "complexity": "O(d) time · O(d) stack space, where d is the number of digits",
+    "code": "def solve(n):\n    if n < 10:\n        return n\n    return n % 10 + solve(n // 10)",
+    "examples": [
+      [
+        [
+          0
+        ],
+        0
+      ],
+      [
+        [
+          7
+        ],
+        7
+      ],
+      [
+        [
+          507
+        ],
+        12
+      ],
+      [
+        [
+          1001
+        ],
+        2
+      ],
+      [
+        [
+          1000000000
+        ],
+        1
+      ]
+    ]
   }
 ]
