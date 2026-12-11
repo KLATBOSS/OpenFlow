@@ -4,6 +4,14 @@ OpenFlow helps students prepare for campus placement tests and technical intervi
 
 [Live practice library](https://open-flow-sable.vercel.app/dashboard) · [Run locally](#run-locally) · [Find a good first issue](https://github.com/ali0786mehdi/OpenFlow/issues?q=is%3Aissue%20is%3Aopen%20label%3A%22good%20first%20issue%22) · [Contribution guide](CONTRIBUTING.md)
 
+## Support OpenFlow
+
+- **Star the repository** if you find OpenFlow useful or enjoy contributing. Your support helps more students and first-time open-source contributors discover the project.
+- **Share OpenFlow with fellow learners and developers** who are looking for a welcoming place to practise their skills and begin their open-source journey.
+- **Explore our [good first issues](https://github.com/ali0786mehdi/OpenFlow/issues?q=is%3Aissue%20is%3Aopen%20label%3A%22good%20first%20issue%22)** and [contribution guide](CONTRIBUTING.md) to get involved. Every thoughtful contribution helps improve the learning experience for the community.
+
+Starring is entirely optional and is not a requirement for issue assignment or contribution review.
+
 ## Practice library
 
 | Track | Exercises | What you do |
