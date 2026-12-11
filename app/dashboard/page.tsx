@@ -1,16 +1,21 @@
 import Library from "./library";
+import { readFilters } from "@/lib/practice-filters";
 
 export default async function Dashboard({
   searchParams,
 }: {
-  searchParams: Promise<{ track?: string; q?: string; missed?: string }>;
+  searchParams: Promise<Record<string, string | string[] | undefined>>;
 }) {
-  const { track, q, missed } = await searchParams;
-  // The filters live in the URL, so a copied address restores the same view.
-  // Passing them as initial props keeps the first paint correct without waiting
-  // for a client-side read of window.location, and dropping the old `key` lets
-  // the component sync props through an effect instead of remounting.
+  const params = await searchParams;
+  const filters = readFilters({
+    get(name) {
+      const value = params[name];
+      return (Array.isArray(value) ? value[0] : value) ?? null;
+    },
+  });
+  // Initialize from the URL on the server so shared links render correctly
+  // before hydration. The client also uses this parser for browser navigation.
   return (
-    <Library initialTrack={track} initialQuery={q} initialMissed={missed === "1"} />
+    <Library initialTrack={filters.track} initialQuery={filters.search} initialMissed={filters.review} />
   );
 }

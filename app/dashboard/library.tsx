@@ -5,6 +5,7 @@ import { useCallback, useEffect, useState } from "react";
 import { catalog, tracks, isDrill } from "@/lib/catalog";
 import { auth, useAccount } from "@/lib/account";
 import { useProgress } from "@/lib/progress";
+import { readFilters, writeFilters, type Filters } from "@/lib/practice-filters";
 
 const searchIndex = catalog.map((question) => ({
   question,
@@ -15,28 +16,6 @@ const searchIndex = catalog.map((question) => ({
     isDrill(question) ? question.level : "",
   ].join(" ").toLowerCase(),
 }));
-
-type Filters = { track: string; search: string; review: boolean };
-
-/** Read the filter state a shared link carries. Unknown values fall back rather than throw. */
-function readFilters(params: URLSearchParams): Filters {
-  const requested = params.get("track");
-  return {
-    track: tracks.find((t) => t === requested) ?? "All",
-    search: (params.get("q") ?? "").slice(0, 120),
-    review: params.get("missed") === "1",
-  };
-}
-
-/** Build the query string for a filter state, omitting defaults so the plain URL stays clean. */
-function toQuery({ track, search, review }: Filters): string {
-  const params = new URLSearchParams();
-  if (track !== "All") params.set("track", track);
-  const term = search.trim();
-  if (term) params.set("q", term);
-  if (review) params.set("missed", "1");
-  return params.toString();
-}
 
 export default function Library({
   initialTrack,
@@ -60,9 +39,10 @@ export default function Library({
    */
   const commitFilters = useCallback((next: Filters, push: boolean) => {
     if (typeof window === "undefined") return;
-    const query = toQuery(next);
-    const url = query ? `${window.location.pathname}?${query}` : window.location.pathname;
-    if (window.location.pathname + window.location.search === url) return;
+    const { pathname, search, hash } = window.location;
+    const query = writeFilters(search, next);
+    const url = pathname + (query ? `?${query}` : "") + hash;
+    if (pathname + search + hash === url) return;
     if (push) window.history.pushState(null, "", url);
     else window.history.replaceState(null, "", url);
   }, []);
