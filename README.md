@@ -16,6 +16,8 @@ For greedy interview practice, start with [room scheduling](https://open-flow-sa
 
 In `/dashboard`, combine search terms across title, topic, track, and DSA difficulty (for example, `medium greedy`) and use **Missed questions** to revisit incorrect quiz answers. DSA exercises are marked self-solved. Guest progress stays in the current browser. On deployments with accounts enabled, signed-in learners get a private dashboard, synced practice answers, and a next exercise for each track. Guest answers stay separate on shared computers. Timed mock attempts remain local to the current tab and learner.
 
+Guest tabs on the same origin share progress. Each exercise is saved separately so edits to different exercises survive concurrent writes. If two tabs edit the same exercise, the last saved value wins. Older saved progress is read as a fallback until that exercise is updated or cleared. Guest progress stays separate across browsers, profiles, and origins, and clearing site data removes it.
+
 For a timed attempt, open `/mock`. Each mock draws three aptitude questions and three CS questions. Refreshing the same tab preserves your answers and deadline. When you finish or time expires, review your score and the explanation for each answer.
 
 ## Run locally
