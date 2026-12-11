@@ -20,11 +20,11 @@ The homepage now features three dedicated subject cards. Each subject page group
 
 | Track | Exercises | What you do |
 | --- | ---: | --- |
-| [DSA](https://open-flow-sable.vercel.app/tracks/dsa) | 16 | Implement a solution in your editor, check the examples, then compare your approach and complexity with the Python reference. Topics include linked lists, binary search, graphs, heaps, dynamic programming, and greedy algorithms. |
-| [Aptitude](https://open-flow-sable.vercel.app/tracks/aptitude) | 18 | Solve quantitative, logical, and verbal questions. Check the worked answers for topics such as recruiting-funnel data interpretation, work rates, probability, and ordering. |
-| [CS fundamentals](https://open-flow-sable.vercel.app/tracks/cs-fundamentals) | 11 | Answer interview questions on SQL, databases, operating systems, networks, OOP, and Git. Each answer includes an explanation. |
+| [DSA](content/dsa.json) | 16 | Implement a solution in your editor, check the examples, then compare your approach and complexity with the Python reference. Topics include linked lists, binary search, graphs, heaps, dynamic programming, and greedy algorithms. |
+| [Aptitude](content/aptitude.json) | 18 | Solve quantitative, logical, and verbal questions. Check the worked answers for topics such as recruiting-funnel data interpretation, work rates, probability, and ordering. |
+| [CS fundamentals](content/cs.json) | 11 | Answer interview questions on SQL, databases, operating systems, networks, OOP, and Git. Each answer includes an explanation. |
 
-The current curriculum spans 35 track-topic groups (14 DSA, 14 aptitude and 7 CS fundamentals). Counts above reflect the current banks; the website calculates them automatically.
+Counts above reflect the current question banks; the website calculates exercise and topic counts automatically. Explore the dedicated subject pages using the website navigation below.
 
 ## Platform features
 
