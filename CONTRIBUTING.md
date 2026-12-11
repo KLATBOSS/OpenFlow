@@ -58,6 +58,7 @@ Use content you have permission to publish under the repository license. Keep di
 
 ```sh
 python -m unittest discover -s tests
+node --test tests/guest-progress.test.mjs
 npm run typecheck
 npm run build
 npx playwright install chromium
