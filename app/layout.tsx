@@ -23,8 +23,10 @@ export default function RootLayout({
               OpenFlow
             </Link>
             <div>
+              <Link href="/tracks">Learn</Link>
               <Link href="/dashboard">Practice</Link>
               <Link href="/mock">Mock</Link>
+              <Link href="/study">Study tools</Link>
               <AccountLink />
               <a href="https://github.com/ali0786mehdi/OpenFlow/blob/main/CONTRIBUTING.md">
                 Contribute ↗
